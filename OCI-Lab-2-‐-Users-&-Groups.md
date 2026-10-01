@@ -1,210 +1,126 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1><span>OCI IAM – Create User, Create Group &amp; Assign User to Group</span></h1><h2><span>1. Objective</span></h2><p><span>This wiki explains how to:</span></p><ul><li><p><span>Create an </span><strong><span>IAM user</span></strong><span> in Oracle Cloud Infrastructure (OCI)</span></p></li><li><p><span>Create an </span><strong><span>IAM group</span></strong></p></li><li><p><span>Assign a user to an IAM group</span></p></li><li><p><span>Verify the user's group membership</span></p></li></ul><p><span>In OCI IAM, groups are commonly used to manage permissions collectively. Policies can be assigned to groups, and users receive the permissions associated with the groups they belong to.</span></p><blockquote><p><strong><span>Reference:</span></strong><span> </span><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/"><span>Oracle Cloud Infrastructure Identity and Access Management Documentation</span></a></p></blockquote><div><hr></div><h2><span>2. Navigate to Identity Domains</span></h2><h3><span>Step 1: Open OCI Console</span></h3><p><span>Log in to the </span><strong><span>Oracle Cloud Infrastructure (OCI) Console</span></strong><span>.</span></p><p><span>From the OCI Home page, navigate to:</span></p><p><strong><span>Navigation Menu → Identity &amp; Security → Domains</span></strong></p><h3><span>Step 2: Open Identity &amp; Security</span></h3><p><span>From the navigation menu:</span></p><ol start="1"><li><p><span>Select </span><strong><span>Identity &amp; Security</span></strong><span>.</span></p></li><li><p><span>Under the </span><strong><span>Identity</span></strong><span> section, select </span><strong><span>Domains</span></strong><span>.</span></p></li></ol><h3><span>Step 3: Select the Identity Domain</span></h3><p><span>The </span><strong><span>Domains</span></strong><span> page displays the available Identity Domains.</span></p><p><span>In this example, the Identity Domain is:</span></p><p><code><span>Default</span></code></p><p><span>Click </span><strong><span>Default</span></strong><span> to open the Identity Domain.</span></p><div><hr></div><h2><span>3. Create an IAM User</span></h2><h3><span>Step 4: Open User Management</span></h3><p><span>Inside the </span><strong><span>Default</span></strong><span> Identity Domain:</span></p><ol start="1"><li><p><span>Select </span><strong><span>User management</span></strong><span>.</span></p></li><li><p><span>Open the </span><strong><span>Users</span></strong><span> section.</span></p></li><li><p><span>Click </span><strong><span>Create</span></strong><span>.</span></p></li></ol><p><span>The OCI user creation workflow is available under:</span></p><p><strong><span>Domains → User management → Users → Create</span></strong></p><blockquote><p><strong><span>Reference:</span></strong><span> </span><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/users/create-user-accounts.htm"><span>Oracle Documentation – Create User Accounts</span></a></p></blockquote><h3><span>Step 5: Enter User Details</span></h3><p><span>Enter the required user information.</span></p>
-Field | Example
--- | --
-First Name | test
-Last Name | user
-Username / Email | siddhantntt@gmail.com
-Use email address as username | Enabled
-
-<p><span>This confirms that the user has successfully been added to the group.</span></p><div><hr></div><h2><span>7. Final IAM Structure</span></h2><p><span>The resulting IAM structure can be represented as:</span></p><pre><code><span>OCI Tenancy
-│
-└── Identity Domain: Default
-    │
-    ├── Users
-    │   ├── Siddhant Tayade
-    │   └── test user
-    │
-    └── Groups
-        ├── Administrators
-        ├── All Domain Users
-        └── test_group
-            │
-            └── test user</span></code></pre></body></html><!--EndFragment-->
-</body>
-</html># OCI IAM – Create User, Create Group & Assign User to Group
+# OCI IAM – Create User, Create Group & Assign User to Group
 
 ## 1. Objective
 
-This wiki explains how to:
-
-- Create an **IAM user** in Oracle Cloud Infrastructure (OCI)
-- Create an **IAM group**
-- Assign a user to an IAM group
-- Verify the user's group membership
-
-In OCI IAM, groups are commonly used to manage permissions collectively. Policies can be assigned to groups, and users receive the permissions associated with the groups they belong to.
-
-> **Reference:** [[Oracle Cloud Infrastructure Identity and Access Management Documentation](https://docs.oracle.com/en-us/iaas/Content/Identity/)](https://docs.oracle.com/en-us/iaas/Content/Identity/)
+This wiki explains how to create an **IAM user**, create an **IAM group**, and assign the user to the group in an **Oracle Cloud Infrastructure (OCI) Identity Domain**.
 
 ---
 
-## 2. Navigate to Identity Domains
+## 2. Procedure
 
-### Step 1: Open OCI Console
+### Step 1 – Open the OCI Navigation Menu
 
-Log in to the **Oracle Cloud Infrastructure (OCI) Console**.
+From the OCI Console home page, click the **Navigation Menu (☰)** in the top-left corner.
 
-From the OCI Home page, navigate to:
-
-**Navigation Menu → Identity & Security → Domains**
-
-### Step 2: Open Identity & Security
-
-From the navigation menu:
-
-1. Select **Identity & Security**.
-2. Under the **Identity** section, select **Domains**.
-
-### Step 3: Select the Identity Domain
-
-The **Domains** page displays the available Identity Domains.
-
-In this example, the Identity Domain is:
-
-`Default`
-
-Click **Default** to open the Identity Domain.
+<img width="1534" height="654" alt="1" src="https://github.com/user-attachments/assets/99213989-3e71-4801-ad0c-062c3c37eab8" />
 
 ---
 
-## 3. Create an IAM User
+### Step 2 – Navigate to Identity & Security
 
-### Step 4: Open User Management
+From the Navigation Menu, select **Identity & Security**.
 
-Inside the **Default** Identity Domain:
+Under the **Identity** section, click **Domains**.
 
-1. Select **User management**.
-2. Open the **Users** section.
-3. Click **Create**.
-
-The OCI user creation workflow is available under:
-
-**Domains → User management → Users → Create**
-
-> **Reference:** [[Oracle Documentation – Create User Accounts](https://docs.oracle.com/en-us/iaas/Content/Identity/users/create-user-accounts.htm)](https://docs.oracle.com/en-us/iaas/Content/Identity/users/create-user-accounts.htm)
-
-### Step 5: Enter User Details
-
-Enter the required user information.
-
-| Field | Example |
-|---|---|
-| First Name | `test` |
-| Last Name | `user` |
-| Username / Email | `siddhantntt@gmail.com` |
-| Use email address as username | Enabled |
-
-Depending on the configuration, OCI allows users to sign in using either an email address or a separate username.
-
-Click **Create**.
-
-### Step 6: Verify the User
-
-After creation, the user should appear in the **Users** list.
-
-Example:
-
-| Property | Value |
-|---|---|
-| Username | `siddhantntt@gmail.com` |
-| Display Name | `test user` |
-| Status | `Active` |
+<img width="1534" height="511" alt="2" src="https://github.com/user-attachments/assets/9c11387b-cc88-4f4b-b72e-b30ad4886fe8" />
 
 ---
 
-## 4. Create an IAM Group
+### Step 3 – Select the Identity Domain
 
-Groups allow administrators to organize users and manage access through group membership.
+On the **Domains** page, locate the required Identity Domain.
 
-### Step 7: Open Groups
+Click the **Default** domain to open its configuration and user management options.
 
-Within the Identity Domain:
-
-1. Navigate to the **Groups** section.
-2. Click **Create group**.
-
-### Step 8: Enter Group Details
-
-Provide the required group information.
-
-| Field | Value |
-|---|---|
-| Name | `test_group` |
-| Description | `for_test_group` |
-| User can request access | Disabled |
-
-> **Note:** The group name must be unique within the tenancy and cannot be changed after creation.
-
-Click **Create**.
-
-> **Reference:** [[Oracle Documentation – Managing Groups](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managinggroups.htm)](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managinggroups.htm)
+<img width="1534" height="625" alt="3" src="https://github.com/user-attachments/assets/6f3deed7-24d8-4337-aafd-1537c261a5d7" />
 
 ---
 
-## 5. Assign User to Group
+### Step 4 – Open User Management
 
-After creating the group, open:
+Inside the **Default** domain, open the **User management** tab.
 
-**test_group → Users**
+Under the **Users** section, click **Create** to create a new IAM user.
 
-Initially, the group may not contain any users.
-
-### Step 9: Assign the User
-
-Click:
-
-**Assign user to group**
-
-The **Add users** window appears.
-
-1. Select the checkbox beside the user you want to add.
-2. In this example, select:
-   
-   `test user — siddhantntt@gmail.com`
-
-3. Click **Add**.
-
-> **Reference:** [[Oracle Documentation – Add Users to Groups](https://docs.oracle.com/en-us/iaas/Content/Identity/groups/add-users-to-groups.htm)](https://docs.oracle.com/en-us/iaas/Content/Identity/groups/add-users-to-groups.htm)
+<img width="1534" height="654" alt="4" src="https://github.com/user-attachments/assets/e285245c-e338-4798-a70d-e8c66c2f3b68" />
 
 ---
 
-## 6. Verify Group Membership
+### Step 5 – Enter User Details
 
-After adding the user, navigate to:
+On the **Create user** page, enter the required user information:
 
-**test_group → Users**
+- **First Name**
+- **Last Name**
+- **Username / Email**
 
-The assigned user should now be displayed in the group's **Users** list.
+The **Groups** section is also available on this page for assigning the user to an existing group.
 
-Example:
-
-| Group | Assigned User | Status |
-|---|---|---|
-| `test_group` | `test user` | Assigned |
-
-This confirms that the user has successfully been added to the group.
+<img width="1535" height="626" alt="5" src="https://github.com/user-attachments/assets/5d88feb0-ce08-4e74-8954-fefcae1d90f6" />
 
 ---
 
-## 7. Final IAM Structure
+### Step 6 – Verify the User and Groups
 
-The resulting IAM structure can be represented as:
+After creating the user, return to the **User management** page.
 
-```text
-OCI Tenancy
-│
-└── Identity Domain: Default
-    │
-    ├── Users
-    │   ├── Siddhant Tayade
-    │   └── test user
-    │
-    └── Groups
-        ├── Administrators
-        ├── All Domain Users
-        └── test_group
-            │
-            └── test user
-```
+Verify that the user appears under the **Users** section and that the required group is available under the **Groups** section.
+
+<img width="1531" height="625" alt="6" src="https://github.com/user-attachments/assets/6a4aadad-e0bf-424a-a614-bbe85c09cdc8" />
+
+---
+
+### Step 7 – Create a New Group
+
+Under the **Groups** section, click **Create group** to create a new IAM group.
+
+<img width="1305" height="331" alt="7.1" src="https://github.com/user-attachments/assets/00deac1c-1438-4def-8a1d-643f153dcac8" />
+
+---
+
+### Step 8 – Enter Group Details
+
+On the **Create group** page, enter the required group information:
+
+- **Name**
+- **Description**
+
+The **Users** section is also available for selecting users to assign to the group during group creation.
+
+Click **Create** to create the group.
+
+<img width="1530" height="634" alt="7" src="https://github.com/user-attachments/assets/c9b2693f-7c06-4e89-9bd5-24605ded69a6" />
+
+---
+
+### Step 9 – Open the Group and Assign a User
+
+Open the newly created group and navigate to the **Users** tab.
+
+Click **Assign user to group** to add a user to the group.
+
+<img width="1534" height="633" alt="8" src="https://github.com/user-attachments/assets/5dcd5e0c-ad0a-4ef1-b0ad-f46727c8e9b5" />
+
+---
+
+### Step 10 – Select the User
+
+In the **Add users** window, select the required user from the list.
+
+Click **Add** to assign the selected user to the group.
+
+<img width="1530" height="629" alt="9" src="https://github.com/user-attachments/assets/cb74df64-8a3b-4f52-a178-24bf07f794cc" />
+
+---
+
+### Step 11 – Verify Group Membership
+
+After adding the user, the user appears under the **Users** tab of the group.
+
+This confirms that the IAM user has been successfully assigned to the group.
+
+<img width="1533" height="474" alt="10" src="https://github.com/user-attachments/assets/f6335270-c4d9-4958-8dc8-e298cb4315e2" />
+
+---
+
+
