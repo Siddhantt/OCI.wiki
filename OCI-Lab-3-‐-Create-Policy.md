@@ -54,9 +54,3 @@ After creating the policy, verify the details on the policy information page.
 
 ![Step 4: Verify the created policy](https://github.com/user-attachments/assets/050a7a82-a18d-4c77-83a7-cf6d3d97cdbf)
 
-## Final Policy Statement
-
-```text
-Allow group test_group to manage all-resources in compartment flipkart_comp
-```
-
