@@ -60,4 +60,3 @@ After creating the policy, verify the details on the policy information page.
 Allow group test_group to manage all-resources in compartment flipkart_comp
 ```
 
-**Note:** This policy grants broad management permissions over applicable resources in `flipkart_comp`. Ensure that this access level is intended for `test_group`.
