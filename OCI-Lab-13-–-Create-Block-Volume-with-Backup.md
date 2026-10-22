@@ -104,6 +104,74 @@ Review the instance details.
 <img width="657" height="206" alt="12 1" src="https://github.com/user-attachments/assets/474baf54-950e-4948-882e-08a44293de65" />
 
 
+# Mounting Block Volumes
+
+## 1: Create a new partition
+Format the disk with fdisk /dev/sdb command, and type m for help.
+<img width="1535" height="155" alt="2 - Copy" src="https://github.com/user-attachments/assets/2a592f2f-81c0-404b-a4eb-751ea4105274" />
+<img width="1535" height="654" alt="3" src="https://github.com/user-attachments/assets/7db607b0-0972-41fe-a859-9bc878fdbf3b" />
+
+Type n and hit enter to create new partition then it will ask few values leave all to default and just hit enter finaly you will see a message Created a new partition ... then type w and hit enter.
+
+<img width="1535" height="339" alt="4 - Copy" src="https://github.com/user-attachments/assets/d1f276f8-3b5c-4fc4-9cf7-3bb13eb242bd" />
+
+## 2: Create a Physical Volume (PV)
+
+Create PV using pvcreate /dev/sdb1.
+
+<img width="1535" height="55" alt="4 - Copy (2)" src="https://github.com/user-attachments/assets/caa66fc3-920b-4d22-968d-6061ac0168ca" />
+
+Verify using pvdisplay /dev/sdb1.
+
+<img width="1535" height="205" alt="4" src="https://github.com/user-attachments/assets/be1b9de8-eef3-4d2a-a11d-3ffe86c6dee3" />
+
+## 3: Create a Volume Group (VG)
+
+Create VG using vgcreate vg_u01 /dev/sdb1.
+
+<img width="401" height="50" alt="image" src="https://github.com/user-attachments/assets/e00b2cd3-c6af-4f89-8782-685a6b625067" />
+
+Verify VG creation using vgdisplay vg_u01 which also display number of Physical Extent (PE).
+
+<img width="572" height="180" alt="image" src="https://github.com/user-attachments/assets/cecf9b22-22e4-4731-8701-b08d488daa88" />
+
+## 4: Create a Logical Volume (LV) and map it to our Volume Group (VG) using lvcreate -l 12799 -n lv_u01 vg_u01.
+
+<img width="522" height="40" alt="image" src="https://github.com/user-attachments/assets/b3f657e7-5279-45b5-89ee-180757432057" />
+
+To check the size of created LV run lsblk.
+
+<img width="582" height="141" alt="image" src="https://github.com/user-attachments/assets/8490afdd-0426-403b-9ca4-acbf6bf6ef7e" />
+
+
+ls -l /dev/mapper/vg_u01-lv_u01 is used to display detailed information about the Logical Volume (LV) device file.
+
+<img width="553" height="33" alt="image" src="https://github.com/user-attachments/assets/537e5ab6-0c05-42ab-a32e-f9e75d17d0e4" />
+
+## 5: Format this LV using a file system.
+
+mkfs.ext4 /dev/mapper/vg_u01-lv_u01
+
+<img width="447" height="112" alt="image" src="https://github.com/user-attachments/assets/ebf32cee-9e81-4470-a3f0-f493b43a9d06" />
+
+## 6: Create a directory and mount the ext4 file system LV.
+
+mkdir /u01
+lsblk
+
+<img width="387" height="102" alt="image" src="https://github.com/user-attachments/assets/2008ee5f-8e37-4df5-87cf-fa9342f17283" />
+
+mount -t ext4 /dev/mapper/vg_u01-lv_u01 /u01
+df -h
+
+<img width="407" height="118" alt="image" src="https://github.com/user-attachments/assets/459a7550-38ee-45c2-9363-e5ec64e12cfa" />
+
+# Mounting Block Volumes Permanently
+
+<img width="758" height="67" alt="image" src="https://github.com/user-attachments/assets/9c043e32-e058-4578-87f8-336d789c1d85" />
+
+Use mount -a command (or mount --all) to mount all filesystems defined in the system's filesystem table (/etc/fstab) that are not already mounted. To verify reboot the server and use df -h command and see if the BV is automatically mounted or not.
+<img width="1535" height="226" alt="7" src="https://github.com/user-attachments/assets/b5d70d15-42d4-46b5-a6e7-4232057ebece" />
 
 
 
