@@ -226,16 +226,4 @@ OCI Tenancy
                   +-- Network Resources
 ```
 
-## What Was Done in This Lab
 
-1. Created the parent compartment **`flipkart-comp`**.
-2. Created **`flipkart-Compute&Storage-comp`** under `flipkart-comp`.
-3. Created **`flipkart-network-comp`** under `flipkart-comp`.
-4. Separated the resources based on their purpose:
-
-   * **Compute & Storage**
-   * **Network**
-
-## Key Point
-
-> The `flipkart-comp` compartment acts as the parent compartment, while `flipkart-Compute&Storage-comp` and `flipkart-network-comp` are its child compartments. This structure helps organize Flipkart's OCI resources based on their function.
