@@ -1,4 +1,4 @@
-1. Open Tag Namespaces
+# ### # 1. Open Tag Namespaces
 
 Navigate to:
 
@@ -7,7 +7,7 @@ Navigation menu → Governance & Administration → Tag Namespaces
 <img width="757" height="541" alt="image" src="https://github.com/user-attachments/assets/43ea7dec-9b4f-470e-b4ba-b34d9994b6fb" />
 
 
-2. Create a Tag Namespace
+# 2. Create a Tag Namespace
 
 Click Create tag namespace.
 
@@ -15,7 +15,7 @@ Click Create tag namespace.
 
 
 
-3. Define the Namespace
+# 3. Define the Namespace
 
 Select the compartment.
 
@@ -30,21 +30,21 @@ Click Create.
 
 
 
-4. Open the Namespace
+# 4. Open the Namespace
 
 Click the newly created namespace name.
 
 <img width="770" height="458" alt="5" src="https://github.com/user-attachments/assets/3cb3f8fc-c801-4012-a7b7-79c221415d5d" />
 
 
-5. Create a Tag Key Definition
+# 5. Create a Tag Key Definition
 
 Click Create tag key definition.
 
 <img width="765" height="672" alt="6" src="https://github.com/user-attachments/assets/cb528842-e195-49e7-939c-d17280b5a745" />
 
 
-6. Configure the Tag Key
+# 6. Configure the Tag Key
 
 Provide the Tag key.
 
@@ -56,7 +56,7 @@ Enable Cost-tracking.
 
 
 
-7. Choose the Tag Value Type
+# 7. Choose the Tag Value Type
 
 Choose one of the following:
 
@@ -74,9 +74,9 @@ Select Static value, enter the value, and click Create.
 <img width="770" height="681" alt="8" src="https://github.com/user-attachments/assets/39c4a98c-146e-4ae2-aff1-7605fbe1533a" />
 
 
-Apply Tags to a Resource
+### Apply Tags to a Resource
 
-8. Tag a Block Volume Using a List of Values
+# 8. Tag a Block Volume Using a List of Values
 
 Open the required Block Volume.
 
@@ -88,7 +88,7 @@ Click Add.
 
 
 
-9. Tag a Resource Using a Static Value
+# 9. Tag a Resource Using a Static Value
 
 Open the resource's Tags section.
 
