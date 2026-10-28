@@ -1,4 +1,4 @@
-# ### # 1. Open Tag Namespaces
+# 1. Open Tag Namespaces
 
 Navigate to:
 
