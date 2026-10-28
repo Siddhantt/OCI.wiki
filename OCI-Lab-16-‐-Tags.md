@@ -4,6 +4,9 @@ Navigate to:
 
 Navigation menu → Governance & Administration → Tag Namespaces
 
+<img width="757" height="541" alt="image" src="https://github.com/user-attachments/assets/43ea7dec-9b4f-470e-b4ba-b34d9994b6fb" />
+
+
 2. Create a Tag Namespace
 
 Click Create tag namespace.
