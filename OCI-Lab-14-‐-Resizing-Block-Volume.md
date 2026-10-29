@@ -105,5 +105,140 @@ Command
 
 sudo parted /dev/sdb print
 
-<img width="558" height="148" alt="6" src="https://github.com/user-attachments/assets/6f24e77c-08d7-44c1-804f-a65bb56741a3" />
+<img width="558" height="148" alt="6" src="https://github.com/user-attachments/assets/6f24e77c-08d7-44c1-804f-a65bb56741a3" />?
+
+Step 10 – Verify Partition and Logical Volume Size
+
+After expanding the partition, we need to verify whether Linux recognizes the updated partition size and check the current Logical Volume configuration.
+
+Command
+
+lsblk
+
+<img width="494" height="183" alt="7" src="https://github.com/user-attachments/assets/ea04a3e8-2f4b-41f9-8c72-97a0b908bf1b" />
+
+Step 11 – Display Logical Volume Information
+
+Before extending the Logical Volume, we need to check its current configuration.
+
+Command
+
+sudo lvdisplay -am /dev/mapper/vg_u01-lv_u01
+
+<img width="804" height="414" alt="8" src="https://github.com/user-attachments/assets/8cffc693-ece4-4072-8f44-cebbba7e6945" />
+
+Step 12 – Resize the Physical Volume
+
+After expanding the partition, we need to update the Physical Volume so that LVM recognizes the additional storage capacity.
+
+Command
+
+sudo pvresize /dev/sdb1
+
+<img width="558" height="60" alt="image" src="https://github.com/user-attachments/assets/5db03331-2323-4e1e-a318-ddcf76eaf452" />
+
+Step 13 – Verify Physical Volume Information
+
+After resizing the Physical Volume, we need to verify the updated capacity and available Physical Extents.
+
+Command
+
+sudo pvdisplay /dev/sdb1
+
+<img width="523" height="146" alt="image" src="https://github.com/user-attachments/assets/324c6b1e-2941-4809-9709-865d80b8712f" />
+
+Step 14 – Verify Volume Group Information
+
+After resizing the Physical Volume, we need to verify the Volume Group and check how much additional storage is available.
+
+Command
+
+sudo vgdisplay vg_u01
+
+<img width="744" height="374" alt="10" src="https://github.com/user-attachments/assets/e99fa1e9-5cda-48c1-bcff-07f1903c8703" />
+
+Step 15 – Verify Filesystem Capacity Before Expansion
+
+Before extending the Logical Volume, we need to check the current filesystem capacity.
+
+Command
+
+df -h
+
+<img width="623" height="234" alt="11" src="https://github.com/user-attachments/assets/8390f9c9-375c-42f7-921a-959e581c2635" />
+
+Step 16 – Verify Logical Volume Before Expansion
+
+Before extending the Logical Volume, we need to verify its current size and storage mapping.
+
+Command
+
+lsblk
+
+<img width="512" height="162" alt="image" src="https://github.com/user-attachments/assets/2cb59fc2-e346-448c-b368-07991f4e738e" />
+
+Step 17 – Extend the Logical Volume
+
+Now we need to allocate the available free space from the Volume Group to the Logical Volume.
+
+Command
+
+sudo lvextend -l +100%FREE /dev/mapper/vg_u01-lv_u01
+
+<img width="522" height="76" alt="image" src="https://github.com/user-attachments/assets/37f2320f-698c-4df3-8591-496905a576cb" />
+<img width="660" height="33" alt="image" src="https://github.com/user-attachments/assets/b359c489-9915-43d7-986a-52463f9080e3" />
+
+Step 19 – Verify Logical Volume Expansion
+
+After extending the Logical Volume, verify the storage structure.
+
+Command
+
+lsblk
+
+<img width="512" height="137" alt="image" src="https://github.com/user-attachments/assets/41e66b54-8b18-4eb5-8e8b-0ec69c2da7d2" />
+
+Step 20 – Verify Filesystem Before Resizing
+
+Before resizing the filesystem, check the current filesystem capacity.
+
+Command
+
+df -h
+
+<img width="619" height="208" alt="14" src="https://github.com/user-attachments/assets/48ecd2c3-9131-4855-af9f-26cf3287654e" />
+
+Step 21 – Resize the Filesystem
+
+To expand the filesystem and utilize the additional Logical Volume capacity, execute the following command.
+
+Command
+
+sudo resize2fs /dev/mapper/vg_u01-lv_u01
+
+<img width="550" height="83" alt="image" src="https://github.com/user-attachments/assets/5f032087-396b-47d3-b03b-0eae087c138f" />
+
+Step 22 – Verify Final Filesystem Capacity
+
+After resizing the filesystem, verify the updated capacity.
+
+Command
+
+df -h
+
+<img width="541" height="175" alt="image" src="https://github.com/user-attachments/assets/5f78a3b7-ab0a-438d-a496-e29fdbf097ee" />
+
+Step 23 – Final Storage Verification
+
+To verify the complete storage structure, execute:
+
+Command
+
+lsblk
+
+<img width="557" height="142" alt="image" src="https://github.com/user-attachments/assets/01fb590e-572f-4d5f-8a1e-7d1fa6c9827d" />
+
+
+
+
 
