@@ -10,7 +10,8 @@ Navigate to the Navigation Menu.
 
 Select Billing & Cost Management.
 
-Under Cost Management, select Overview.
+<img width="1531" height="542" alt="image" src="https://github.com/user-attachments/assets/2cb2ec97-1e82-45e0-aacf-56889fe3fd83" />
+
 
 # 2. Cost Management Overview
 
@@ -28,6 +29,8 @@ Select the required subscription.
 
 Review the usage period and cost information.
 
+<img width="1534" height="706" alt="2" src="https://github.com/user-attachments/assets/d111b5a0-1762-41b7-a511-6ac1be9b850a" />
+
 # 3. Cost Analysis – Costs by Service
 
 Cost Analysis allows users to analyze expenditure based on OCI services.
@@ -43,6 +46,8 @@ Select the report Costs by Service.
 Configure Parameters
 
 Click Apply
+
+<img width="1534" height="410" alt="3" src="https://github.com/user-attachments/assets/2fe7e964-86d3-4f6d-a9e5-b3554a502d6a" />
 
 # 4. View Cost Details by Date
 
@@ -66,6 +71,11 @@ Review the cost graph.
 
 Scroll down to the Details table.
 
+<img width="1278" height="478" alt="4" src="https://github.com/user-attachments/assets/6e663bd8-1abe-4d7b-8991-b75415f34538" />
+
+<img width="1256" height="471" alt="5" src="https://github.com/user-attachments/assets/c4e1f636-a858-490f-ae26-647e0b6ddfda" />
+
+
 # 5. Cost Analysis by Compartment
 
 A compartment is a logical container used to organize and manage OCI resources.
@@ -80,10 +90,6 @@ Select the required cost report.
 
 Configure the date range:
 
-Start Date: October 1, 2026
-
-End Date: October 29, 2026
-
 Set Granularity to Daily.
 
 Under Grouping Dimensions, select Compartment.
@@ -93,6 +99,8 @@ Set Display As to Compartment Name.
 Set Compartment Level to Level 1 (root only).
 
 Click Apply.
+
+<img width="1505" height="416" alt="6" src="https://github.com/user-attachments/assets/f745ca10-18b7-4ec1-a042-a0ab3e807bf2" />
 
 # 6. Cost Analysis by User
 
@@ -105,12 +113,6 @@ Steps
 Open Cost Analysis.
 
 Select the report Costs by Service (edited).
-
-Set the date range:
-
-Start Date: October 1, 2026
-
-End Date: October 29, 2026
 
 Set Granularity to Daily.
 
@@ -132,15 +134,14 @@ Select the report Costs by Service (edited).
 
 Configure the date range:
 
-Start Date: October 1, 2026
-
-End Date: October 29, 2026
-
 Set Granularity to Daily.
 
 Under Grouping Dimensions, select Service and Product Description.
 
 Click Apply.
+
+<img width="1508" height="414" alt="9" src="https://github.com/user-attachments/assets/4b2fecf5-906f-4126-a27e-8c6acc25b326" />
+
 
 # 8. Cost and Usage Reports
 
