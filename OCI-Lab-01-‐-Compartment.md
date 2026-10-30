@@ -107,21 +107,9 @@ Create Compartment
 
 Enter the required name in the **Name** field.
 
-Example:
-
-```text
-flipkart-comp
-```
-
 ### Step 7: Enter the Description
 
 Enter a description explaining the purpose of the compartment.
-
-Example:
-
-```text
-Compartment for managing Flipkart OCI resources
-```
 
 ### Step 8: Select the Parent Compartment
 
@@ -129,14 +117,7 @@ Select the appropriate parent compartment.
 
 For the main application compartment, the parent can be the **Root Compartment (St_practice9 is used)**.
 
-### Step 9: Add Tags
-
-
-Adding tags is optional.
-
-Tags can be used to organize and identify OCI resources.
-
-### Step 10: Create the Compartment
+### Step 9: Create the Compartment
 
 Review the details and click:
 
@@ -146,12 +127,9 @@ Create Compartment
 
 The compartment will be created under the selected parent compartment.
 
-<img width="759" height="663" alt="COMP Flip 1" src="https://github.com/user-attachments/assets/e5aa28ff-d440-4ac8-a073-205bca5db899" />
-
-
 # Creating Child Compartments
 
-After creating the `flipkart-comp` compartment, two child compartments were created under it.
+After creating the `parent Compartment` compartment, two child compartments were created under it.
 
 ## 1. Compute and Storage Compartment
 
