@@ -8,10 +8,7 @@ Run the following commands in PuTTY:
 
 lsblk
 df -h
-
-
-
-Screenshot
+<img width="2035" height="773" alt="image" src="https://github.com/user-attachments/assets/7021ec36-96e5-46f5-98d2-690471259319" />
 
 
 
@@ -19,18 +16,13 @@ Screenshot
 
 Make sure no running application or process is using the volume.
 
+Execute the following commands :
 
 sudo umount /u01
 
-If the filesystem is busy, identify the processes using it:
+<img width="2098" height="750" alt="image" src="https://github.com/user-attachments/assets/9489ad9d-496c-4fdf-b3d1-11f380573ba5" />
 
-sudo lsof +f -- /u01
 
-Alternatively:
-
-sudo fuser -vm /u01
-
-Stop or safely close any processes using the filesystem before attempting to unmount it again.
 
 ## 1.3 Verify the Filesystem Is Unmounted
 
@@ -39,9 +31,10 @@ Execute the following commands again:
 lsblk
 df -h
 
-Confirm that /u01 is no longer displayed as a mounted filesystem.
+<img width="2035" height="773" alt="image" src="https://github.com/user-attachments/assets/46a2fb76-a23d-43cf-a1c2-6bec81c61a93" />
 
-Screenshot
+
+
 
 
 
@@ -56,48 +49,22 @@ sudo vi /etc/fstab
 
 Locate the entry corresponding to the Block Volume mounted at /u01.
 
+<img width="1690" height="931" alt="image" src="https://github.com/user-attachments/assets/53db1dd3-bfac-4d86-87c3-396e411c53c6" />
+
+
 
 ## 2.2 Comment Out the Volume Entry
 
 Comment out the specific entry by adding # at the beginning of the line.
 
-
-## 2.3 Save the Changes
-
-In the vi editor:
-
-Press Esc.
-
-Type :wq.
-
-Press Enter.
-
-## 2.4 Verify the Configuration
-
-Run:
-
-cat /etc/fstab
-
-
-Screenshot
-
+<img width="1705" height="922" alt="image" src="https://github.com/user-attachments/assets/bd866c2c-18db-4441-b49a-d7c74eb37f8a" />
 
 
 # Step 3: Disconnect the iSCSI Session
 
+After unmounting the filesystem and updating /etc/fstab, disconnect the volume's iSCSI session.
 
-## 3.1 Disconnect the iSCSI Target
-
-
-## 3.2 Remove the Saved iSCSI Node Record
-
-Run:
-
-This removes the saved iSCSI node record from the system.
-
-Important: The IQN and IP address shown above are examples. Use the exact Disconnect commands supplied by OCI for your Block Volume.
-
-Screenshot
+<img width="1390" height="311" alt="image" src="https://github.com/user-attachments/assets/3672dd6d-9b30-41cb-8f20-d3962e4234f2" />
 
 
 
@@ -105,7 +72,6 @@ Screenshot
 
 After executing the iSCSI Disconnect commands, verify that the Block Volume is no longer connected to the instance.
 
-## 4.1 Check Disk Information
 
 Run:
 
@@ -113,25 +79,7 @@ lsblk
 
 Review the output and confirm that the disconnected Block Volume is no longer presented to the instance.
 
-## 4.2 Check Filesystem Mounts
-
-Run:
-
-df -h
-
-
-## 4.3 Verify iSCSI Sessions
-
-Run:
-
-sudo iscsiadm -m session
-
-If no active sessions are displayed, the instance has no active iSCSI sessions.
-
-If other Block Volumes are connected through iSCSI, their sessions may still appear. Verify that the specific target associated with the volume being detached is no longer active.
-
-Screenshot
-
+<img width="2035" height="773" alt="image" src="https://github.com/user-attachments/assets/4aed243b-6227-489d-9eda-d6fde3c52a33" />
 
 
 # Step 5: Detach the Block Volume Through the OCI Console
@@ -148,15 +96,15 @@ Select Compute.
 
 Select Instances.
 
-Select the instance hub-server1.
+Select the instance hub_server1.
 
 Navigate to the Storage section.
 
 Navigation:
 
-Navigation Menu → Compute → Instances → hub-server1 → Storage
+Navigation Menu → Compute → Instances → hub_server1 → Storage
 
-Screenshot
+
 
 
 
@@ -178,7 +126,6 @@ Wait for the detachment process to complete.
 
 Important: Make sure you select the correct Block Volume before confirming the operation.
 
-Screenshot
 
 
 
@@ -202,5 +149,5 @@ Navigation Menu → Storage → Block Volumes
 
 The Block Volume should remain available in OCI as a detached volume unless it is separately deleted.
 
-Screenshot
+
 
