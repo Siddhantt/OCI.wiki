@@ -18,9 +18,10 @@ OCI Console → Networking → Virtual Cloud Networks → Your VCN → Security 
 3. Click the three-dot Actions menu.
 4. Select Remove to delete the rule.
 
-**Screenshot 1 – Removing the Existing TCP Ingress Rule**
+Removing the Existing TCP Ingress Rule**
+<img width="761" height="442" alt="1" src="https://github.com/user-attachments/assets/9ebb1fdf-a7f0-459e-877e-7616806a9fa6" />
 
-![Screenshot 1](IMAGE-1-URL)
+
 
 ## Step 2 – Verify SSH Connectivity
 
@@ -31,9 +32,9 @@ OCI Console → Networking → Virtual Cloud Networks → Your VCN → Security 
 
 **Expected Result:** SSH connectivity should fail because the Security List no longer permits incoming TCP traffic on Port 22 from your IP address.
 
-**Screenshot 2 – SSH Connection Attempt**
+SSH Connection Attempt**
+<img width="657" height="410" alt="2" src="https://github.com/user-attachments/assets/33f78940-dba9-4448-9c0f-57e3b6b24862" />
 
-![Screenshot 2](IMAGE-2-URL)
 
 ## Step 3 – Identify Your Public IP Address
 
@@ -47,11 +48,11 @@ To allow SSH access only from your network, identify your current Public IPv4 ad
 
 `103.219.41.110`
 
-**Screenshot 3 – Identifying Public IP Address**
+Identifying Public IP Address**
+<img width="1203" height="471" alt="3" src="https://github.com/user-attachments/assets/3c3acad0-d3c3-4b3e-8dc9-864cb0f58a05" />
 
-![Screenshot 3](IMAGE-3-URL)
 
-## Step 4 – Verify Removal of the Existing TCP Rule
+## Step 4 – Verify Removal of the Existing TCP Rule and Adding New Ingress Rule
 
 1. Return to the Default Security List.
 2. Open the Ingress Rules section.
@@ -59,8 +60,9 @@ To allow SSH access only from your network, identify your current Public IPv4 ad
 4. Click Add Ingress Rules to create a new rule.
 
 **Screenshot 4 – TCP Ingress Rule Removed**
+<img width="749" height="374" alt="4" src="https://github.com/user-attachments/assets/93b0264b-6adb-49e7-828e-5acd9e8d9825" />
 
-![Screenshot 4](IMAGE-4-URL)
+
 
 ## Step 5 – Configure a New TCP Ingress Rule
 
@@ -84,9 +86,10 @@ Create a new ingress rule with the following configuration:
 
 Click Add Ingress Rules to save the configuration.
 
-**Screenshot 5 – Configuring Restricted TCP Ingress Rule**
+Configuring Restricted TCP Ingress Rule**
+<img width="600" height="358" alt="5" src="https://github.com/user-attachments/assets/ed4c86c3-7042-4dcd-8fc5-5a7f67ff30f5" />
 
-![Screenshot 5](IMAGE-5-URL)
+
 
 ## Step 6 – Verify SSH Connectivity
 
@@ -106,9 +109,10 @@ Successful SSH authentication was achieved, and access to the Oracle Linux Compu
 [opc@instance-20261110-1414 ~]$
 ```
 
-**Screenshot 6 – Successful SSH Connection**
+Successful SSH Connection**
+<img width="657" height="412" alt="final" src="https://github.com/user-attachments/assets/ecfde2c2-fd66-48f9-b5d5-3149ca84bd03" />
 
-![Screenshot 6](IMAGE-6-URL)
+
 
 ## Conclusion
 
