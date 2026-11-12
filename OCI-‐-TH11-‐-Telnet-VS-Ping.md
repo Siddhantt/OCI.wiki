@@ -352,15 +352,3 @@ Possible reasons include:
 
 ---
 
-## 9. Conclusion
-
-Telnet and Ping provide different approaches to network troubleshooting in OCI.
-
-- **Ping** helps verify basic network reachability using ICMP.
-- **Telnet** helps verify whether a specific TCP port is reachable.
-
-Through this practical lab, we tested both tools using two compute instances deployed in the same OCI subnet.
-
-The experiment demonstrates how different protocols, TCP port accessibility, and Security List configurations affect network connectivity in Oracle Cloud Infrastructure.
-
-**Lab Completed: Telnet Application vs Ping Command in OCI.**
