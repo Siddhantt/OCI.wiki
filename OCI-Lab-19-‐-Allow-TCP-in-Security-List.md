@@ -33,6 +33,7 @@ Removing the Existing TCP Ingress Rule**
 **Expected Result:** SSH connectivity should fail because the Security List no longer permits incoming TCP traffic on Port 22 from your IP address.
 
 SSH Connection Attempt**
+
 <img width="657" height="410" alt="2" src="https://github.com/user-attachments/assets/33f78940-dba9-4448-9c0f-57e3b6b24862" />
 
 
