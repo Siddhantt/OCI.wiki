@@ -66,17 +66,6 @@ Identifying Public IP Address**
 
 ## Step 5 – Configure a New TCP Ingress Rule
 
-Create a new ingress rule with the following configuration:
-
-| Parameter | Configuration |
-|---|---|
-| Source Type | CIDR |
-| Source CIDR | `103.219.41.110/32` |
-| IP Protocol | TCP |
-| Source Port Range | All |
-| Destination Port Range | 22 |
-| Stateless | No |
-
 ### Configuration Details
 
 - Source CIDR: `103.219.41.110/32` restricts access to a single IPv4 address.
