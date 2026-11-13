@@ -1,13 +1,217 @@
-<html>
-<body>
-<!--StartFragment--><h2 data-pm-slice="1 1 []"><span>1. Create a Security List</span></h2><p><span>First, create a new Security List in the VCN.</span></p><p><strong><span>Navigation:</span></strong></p><p><code dir="ltr"><span>Navigation Menu &gt; Networking &gt; Virtual Cloud Networks &gt; hub-vcn &gt; Security</span></code></p><p><span>Create a new Security List and provide the required name and description.</span></p><blockquote><p><strong><span>Note:</span></strong><span> A Security List must be associated with a subnet to apply its rules to the instances deployed in that subnet.</span></p></blockquote><h2><span>2. Associate the Security List with the Public Subnet</span></h2><p><span>After creating the Security List, associate it with the public subnet.</span></p><p><strong><span>Navigation:</span></strong></p><p><code dir="ltr"><span>Navigation Menu &gt; Networking &gt; Virtual Cloud Networks &gt; hub-vcn &gt; Subnets &gt; public-subnet-hub-vcn &gt; Security</span></code></p><p><span>Select the newly created Security List and save the changes.</span></p><p><span>The Security List rules will now apply to the VNICs attached to instances in the subnet.</span></p><div><hr></div><h2><span>3. Test ICMP Connectivity with the Default Configuration</span></h2><p><span>When a VCN and subnet are created, OCI provides a default Security List.</span></p><p><span>The default configuration includes rules for SSH access and outbound traffic. However, the required ICMP rules for ping communication may not be present.</span></p><p><span>For a standard IPv4 ping test, the relevant ICMP messages are:</span></p><ul data-spread="false"><li><p><strong><span>Type 8:</span></strong><span> Echo Request</span></p></li><li><p><strong><span>Type 0:</span></strong><span> Echo Reply</span></p></li></ul><p><span>Without the required ICMP permissions, communication may fail.</span></p><h3><span>3.1 Find the Private IP Addresses</span></h3><p><span>Log in to both compute instances and identify their private IP addresses.</span></p><p><span>Execute the following command:</span></p><pre><code class="language-bash"><span>hostname -i</span></code></pre><p><span>Record the private IP addresses of both instances. We will use them as the destinations in the ping tests.</span></p><h3><span>3.2 Test 1 – Ping from bastion-server</span></h3><p><span>From </span><code dir="ltr"><span>bastion-server</span></code><span>, execute:</span></p><pre><code class="language-bash"><span>ping &lt;bastion2-server-private-ip&gt;</span></code></pre><p><strong><span>Observation:</span></strong></p><p><span>The default Egress Rule permits outbound traffic from </span><code dir="ltr"><span>bastion-server</span></code><span>. However, the destination instance does not have a matching ICMP Ingress Rule to permit the incoming Echo Request.</span></p><p><span>Therefore, the ping test fails.</span></p><h3><span>3.3 Test 2 – Ping from bastion2-server</span></h3><p><span>Now execute the ping command from </span><code dir="ltr"><span>bastion2-server</span></code><span> towards </span><code dir="ltr"><span>bastion-server</span></code><span>.</span></p><pre><code class="language-bash"><span>ping &lt;bastion-server-private-ip&gt;</span></code></pre><p><strong><span>Observation:</span></strong></p><p><span>The original lab records a successful ping in this direction under the initial stateful configuration.</span></p><p><span>This result should be treated as an observation from the test sequence, not as proof that a new outbound ICMP request is automatically accepted as return traffic. Stateful connection tracking permits related response traffic; it does not, by itself, explain acceptance of an independent request initiated in the opposite direction.</span></p><div><hr></div><h2><span>4. Enable the Stateless Option on the ICMP Egress Rule</span></h2><p><span>Next, modify the existing ICMP Egress Rule and enable the </span><strong><span>Stateless</span></strong><span> option.</span></p><p><span>Follow these steps:</span></p><ol data-spread="false" start="1"><li><p><span>Locate the relevant ICMP Egress Rule in the Security List.</span></p></li><li><p><span>Open the </span><strong><span>Actions</span></strong><span> menu.</span></p></li><li><p><span>Select </span><strong><span>Edit</span></strong><span>.</span></p></li><li><p><span>Enable the </span><strong><span>Stateless</span></strong><span> option.</span></p></li><li><p><span>Click </span><strong><span>Save Changes</span></strong><span>.</span></p></li></ol><h3><span>4.1 Test 1 – Ping from bastion-server</span></h3><p><span>Run the ping command again from </span><code dir="ltr"><span>bastion-server</span></code><span> towards </span><code dir="ltr"><span>bastion2-server</span></code><span>.</span></p><pre><code class="language-bash"><span>ping &lt;bastion2-server-private-ip&gt;</span></code></pre><p><strong><span>Observation:</span></strong></p><p><span>The test fails because the destination instance does not have a matching ICMP Ingress Rule to allow the incoming request.</span></p><h3><span>4.2 Test 2 – Ping from bastion2-server</span></h3><p><span>Repeat the test from </span><code dir="ltr"><span>bastion2-server</span></code><span> towards </span><code dir="ltr"><span>bastion-server</span></code><span>.</span></p><pre><code class="language-bash"><span>ping &lt;bastion-server-private-ip&gt;</span></code></pre><p><strong><span>Observation:</span></strong></p><p><span>The test also fails in the recorded lab sequence.</span></p><p><span>With stateless rules, OCI does not automatically allow response traffic through connection tracking. The required traffic must be explicitly permitted by the applicable Ingress and Egress Rules.</span></p><div><hr></div><h2><span>5. Configure Stateless ICMP Ingress and Egress Rules</span></h2><p><span>To allow ICMP communication between both instances without relying on stateful connection tracking, we will configure separate stateless Ingress and Egress Rules.</span></p><h3><span>5.1 Remove Existing ICMP Rules</span></h3><p><span>First, remove the existing ICMP-related Ingress and Egress Rules from the Security List to avoid overlapping or conflicting configurations.</span></p><blockquote><p><strong><span>Important:</span></strong><span> Do not remove the default TCP Ingress Rule used for SSH access. Removing it may affect your ability to connect to the instances.</span></p></blockquote><h3><span>5.2 Create a Stateless Ingress Rule</span></h3><p><span>Add a new Ingress Rule with the following configuration:</span></p>
-Setting | Value
--- | --
-Stateless | Enabled
-Source CIDR | 10.0.0.0/24
-IP Protocol | ICMP
-Description | Allow ICMP Ingress Traffic
+## Step 1 – Connect to Both Compute Instances
 
-<p><span>The existing SSH Ingress Rule should remain in place.</span></p><div><hr></div><h2><span>6. Verify ICMP Connectivity</span></h2><p><span>After saving the new rules, test communication in both directions.</span></p><h3><span>6.1 Test 1 – Ping from bastion-server</span></h3><p><span>Log in to </span><code dir="ltr"><span>bastion-server</span></code><span> and execute:</span></p><pre><code class="language-bash"><span>ping &lt;bastion2-server-private-ip&gt;</span></code></pre><p><strong><span>Expected Result:</span></strong></p><p><span>The ping test should succeed because the Stateless Ingress and Egress Rules permit the required ICMP traffic between the instances.</span></p><h3><span>6.2 Test 2 – Ping from bastion2-server</span></h3><p><span>Log in to </span><code dir="ltr"><span>bastion2-server</span></code><span> and execute:</span></p><pre><code class="language-bash"><span>ping &lt;bastion-server-private-ip&gt;</span></code></pre><p><strong><span>Expected Result:</span></strong></p><p><span>The ping test should also succeed in the reverse direction because the required ICMP traffic is explicitly permitted by the Stateless Security List Rules.</span></p><!--EndFragment-->
-</body>
-</html>
+**Navigation:**
+
+`OCI Console → Compute → Instances`
+
+1. Open the first Compute Instance.
+2. Note its Public IP address.
+3. Open PuTTY and enter the Public IP address.
+4. Authenticate using the SSH private key.
+5. Repeat the same process for the second Compute Instance.
+
+Switch to the root user on both instances.
+
+**Command:**
+
+```bash
+sudo su - root
+```
+<img width="2171" height="194" alt="1" src="https://github.com/user-attachments/assets/f1cab2bc-00ae-488d-aa99-c8993337facf" />
+
+
+
+## Step 2 – Identify Private IP Addresses
+
+Execute the following command on both Compute Instances to identify their private IP addresses.
+
+**Command:**
+
+```bash
+hostname -i
+```
+
+**Instance 1:**
+
+- Hostname: `instance-20261110-1414`
+- Private IP: `10.0.0.166`
+
+**Instance 2:**
+
+- Hostname: `test-sever`
+- Private IP: `10.0.0.48`
+
+Note down both private IP addresses for connectivity testing.
+<img width="2171" height="724" alt="1" src="https://github.com/user-attachments/assets/e23d888f-9a6a-4132-87db-679c246111f8" />
+
+
+## Step 3 – Perform Initial Connectivity Testing
+
+Before modifying the Security List, test connectivity between both Compute Instances using the `ping` command.
+
+**From Instance 1:**
+
+```bash
+ping 10.0.0.48
+```
+
+**From Instance 2:**
+
+```bash
+ping 10.0.0.166
+```
+
+Allow the command to execute for a few seconds and press `Ctrl + C` to stop it.
+
+**Observation:**
+
+Both instances fail to receive ICMP Echo Replies.
+
+**Initial Result:**
+
+```text
+Packets transmitted: Multiple
+Packets received: 0
+Packet loss: 100%
+```
+<img width="1311" height="413" alt="2" src="https://github.com/user-attachments/assets/4976227b-2170-4b17-a518-72e19b0e917f" />
+
+
+
+The instances cannot communicate using ICMP because the required ICMP Echo Request traffic is not permitted by the existing Security List rules.
+
+## Step 4 – Navigate to the Virtual Cloud Network
+
+Open the OCI Console and navigate to the VCN associated with the Compute Instances.
+
+**Navigation:**
+
+`Navigation Menu → Networking → Virtual Cloud Networks`
+
+1. Select the required Compartment.
+2. Open the VCN named `hub_vcn`.
+3. Navigate to the **Subnets** tab.
+4. Identify and open the Public Subnet.
+
+**Subnet Configuration:**
+
+| Subnet | IPv4 CIDR |
+|---|---|
+| Public Subnet | 10.0.0.0/24 |
+| Private Subnet | 10.0.1.0/24 |
+
+For this lab, select `public subnet-hub_vcn`.
+
+<img width="760" height="734" alt="3" src="https://github.com/user-attachments/assets/3e06e232-72de-4d61-8aeb-e20ff4a184ad" />
+
+
+## Step 5 – Open the Associated Security List
+
+After opening the Public Subnet:
+
+1. Navigate to the **Security** tab.
+2. Locate the Security Lists section.
+3. Open `Default Security List for hub_vcn`.
+4. Navigate to the **Security Rules** tab.
+
+
+<img width="757" height="730" alt="4" src="https://github.com/user-attachments/assets/6e320c1b-ceab-4920-b38f-953fa9037e69" />
+<img width="743" height="41" alt="5 1" src="https://github.com/user-attachments/assets/f1621ce3-0621-4652-8a73-68eb327f3ec1" />
+
+
+
+
+## Step 6 – Create an ICMP Ingress Rule
+
+To allow ICMP communication between Compute Instances within the same subnet, create a new Ingress Rule.
+
+**Navigation:**
+
+`Networking → Virtual Cloud Networks → hub_vcn → Subnets → public subnet-hub_vcn → Security → Default Security List → Security Rules`
+
+1. Locate the **Ingress Rules** section.
+2. Click **Add Ingress Rules**.
+3. Configure the following parameters.
+
+### Ingress Rule Configuration
+
+
+
+| Parameter | Value |
+|---|---|
+| Stateless | No |
+| Source Type | CIDR |
+| Source CIDR | 10.0.0.0/24 |
+| IP Protocol | ICMP |
+| Type | Leave Blank |
+| Code | Leave Blank |
+| Description | Allow ICMP within subnet |
+
+
+4. Review the configuration.
+5. Click **Add Ingress Rules** to save the rule.
+
+<img width="743" height="435" alt="5" src="https://github.com/user-attachments/assets/4908cfc6-66c0-497f-b55d-6a3e65260cab" />
+
+<img width="759" height="732" alt="6" src="https://github.com/user-attachments/assets/d4037690-87f4-44ef-9062-1e8713d9ea4c" />
+
+The newly created ICMP Ingress Rule should appear in the Security List.
+
+## Step 7 – Verify Egress Rules
+
+After configuring the Ingress Rule, inspect the Egress Rules associated with the same Security List.
+
+**Navigation:**
+
+`Networking → Virtual Cloud Networks → hub_vcn → Subnets → public subnet-hub_vcn → Security → Default Security List → Security Rules`
+
+Locate the **Egress Rules** section.
+
+Verify that an outbound rule exists with the following configuration.
+
+### Egress Rule Configuration
+
+| Parameter | Value |
+|---|---|
+| Destination Type | CIDR |
+| Destination CIDR | 0.0.0.0/0 |
+| IP Protocol | All Protocols |
+
+<img width="730" height="259" alt="7" src="https://github.com/user-attachments/assets/02bd52a0-d29d-4e51-bd54-06644a11772d" />
+
+<img width="1224" height="414" alt="8" src="https://github.com/user-attachments/assets/00308acf-2241-4b8d-ab23-1b96b36bcf82" />
+
+## Step 8 – Verify Connectivity Between Both Instances
+
+After configuring the ICMP Ingress Rule and verifying the Egress configuration, return to both PuTTY sessions.
+
+Repeat the ping commands.
+
+**From Instance 1 to Instance 2:**
+
+```bash
+ping 10.0.0.48
+```
+
+**From Instance 2 to Instance 1:**
+
+```bash
+ping 10.0.0.166
+```
+
+Allow the commands to execute for a few seconds and press `Ctrl + C` to view the ping statistics.
+
+### Expected Output
+
+```text
+64 bytes from 10.0.0.48: icmp_seq=1 ttl=64 time=0.332 ms
+64 bytes from 10.0.0.48: icmp_seq=2 ttl=64 time=0.328 ms
+64 bytes from 10.0.0.48: icmp_seq=3 ttl=64 time=0.340 ms
+```
+
+**Result:** Both Compute Instances successfully communicate with each other using their private IP addresses.
+
+
+<img width="1320" height="413" alt="final" src="https://github.com/user-attachments/assets/af624c7c-dbdf-4299-9fdd-8383aeeed2fb" />
+
+
