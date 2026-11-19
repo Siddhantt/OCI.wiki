@@ -97,3 +97,110 @@ Object Versioning maintains multiple versions of an object within a bucket.
 
 
 After successful creation, the bucket will appear in the OCI Object Storage Buckets list.
+
+## Uploading Objects
+### Step 1: Open the Created Bucket
+
+1. Navigate to **Storage → Buckets**.
+2. Select the previously created bucket:
+   
+   `bucket-20261119-1944`
+
+3. Open the **Objects** tab.
+4. Click **Upload objects**.
+
+<img width="759" height="734" alt="12" src="https://github.com/user-attachments/assets/8155840a-18ed-4741-ab5f-61f7449d792c" />
+
+### Step 2: Configure Object Name Prefix
+
+In the Upload Objects window, enter the Object Name Prefix:
+
+`backup_images`
+
+The Object Name Prefix helps organize uploaded objects by adding a common prefix to their object names.
+
+For this lab, the prefix is:
+
+`backup_images`
+
+<img width="741" height="235" alt="13" src="https://github.com/user-attachments/assets/693fca04-20bc-4ba1-a821-34b704120a96" />
+
+
+
+### Step 3: Select Files from Your Computer
+
+1. Under the **Select files** section, click **Drop a file or select one**.
+2. Browse your local computer.
+3. Select the file you want to upload.
+
+**File selected:** `final.png`
+
+**File size:** 164.5 KiB
+
+The selected file will appear under the File Upload section.
+
+
+
+### Step 4: Configure Storage Tier
+
+Select the storage tier for the uploaded object.
+
+OCI provides the following storage tiers:
+
+**1. Standard**
+- Suitable for frequently accessed objects.
+- Provides immediate access to stored data.
+
+**2. Infrequent Access**
+- Suitable for data accessed less frequently.
+- Offers lower storage costs with additional retrieval costs.
+
+**3. Archive**
+- Suitable for rarely accessed data.
+- Requires restoring archived objects before accessing them.
+
+**Selection:** Standard
+
+<img width="641" height="158" alt="14" src="https://github.com/user-attachments/assets/6d9f1394-6497-47e6-8e17-8f961ff9301e" />
+
+
+### Step 5: Review Upload Configuration
+
+1. Click **Next**.
+2. Review the selected file and upload configuration.
+3. Verify the following details:
+
+| Configuration | Value |
+|---|---|
+| File Name | final.png |
+| File Size | 164.46 KiB |
+| Storage Tier | Standard |
+| Additional Checksum | None |
+| Object Name Prefix | backup_images |
+
+4. Verify that the selected file is correct.
+5. Click **Upload objects**.
+
+<img width="761" height="704" alt="18" src="https://github.com/user-attachments/assets/dabf1ef7-6540-495c-8610-9318c4a0db24" />
+
+### Step 6: Upload Object
+
+OCI will start uploading the selected file to Object Storage.
+
+Wait until the upload progress reaches 100%.
+
+**Upload Status:** Done
+
+The file `final.png` has been successfully uploaded to the Object Storage bucket.
+
+<img width="762" height="732" alt="19" src="https://github.com/user-attachments/assets/70565833-bbeb-41a9-a914-ee74d6d18b4f" />
+
+
+### Step 7: Verify Uploaded Object
+
+1. Close the upload window.
+2. Navigate back to the bucket's **Objects** tab.
+3. Check the uploaded object in the object listing.
+4. Verify its name, size, and storage tier.
+
+The uploaded object should now be available inside the bucket.
