@@ -205,7 +205,8 @@ The file `final.png` has been successfully uploaded to the Object Storage bucket
 
 The uploaded object should now be available inside the bucket.
 
-##Pre-Authenticated-Request
+## Pre-Authenticated-Request
+
 ### Step 1: Navigate to Pre-Authenticated Requests
 
 1. Log in to the OCI Console.
@@ -218,6 +219,9 @@ The uploaded object should now be available inside the bucket.
 5. Locate the **Pre-Authenticated Requests** section.
 6. Click **Create pre-authenticated request**.
 
+<img width="758" height="482" alt="20" src="https://github.com/user-attachments/assets/f0ecc72b-03c7-45b1-ac0c-3d76d05df021" />
+
+
 ### Step 2: Enter Request Name
 
 Enter the name of the Pre-Authenticated Request:
@@ -225,6 +229,8 @@ Enter the name of the Pre-Authenticated Request:
 `par-sample-bucket`
 
 The name helps identify and manage the created request.
+
+<img width="608" height="138" alt="image" src="https://github.com/user-attachments/assets/9d904ccc-ad9e-4abd-95bf-83b1dc5b21d2" />
 
 ### Step 3: Select Pre-Authenticated Request Target
 
@@ -244,6 +250,9 @@ OCI provides three target options:
 
 **Selection:** Object
 
+<img width="594" height="126" alt="image" src="https://github.com/user-attachments/assets/e64e4aa8-80df-4dd0-af1a-40e75eb13cf2" />
+
+
 ### Step 4: Configure Object Name
 
 Since the selected target is Object, enter the object name:
@@ -251,6 +260,9 @@ Since the selected target is Object, enter the object name:
 `example_compute_storage`
 
 This specifies the individual object for which the PAR will be generated.
+
+<img width="585" height="47" alt="image" src="https://github.com/user-attachments/assets/1625ef08-3b3c-41c4-8c69-7dd6d3878804" />
+
 
 ### Step 5: Configure Access Type
 
@@ -270,6 +282,9 @@ OCI provides three access types:
 
 This allows users to access the specified object without providing write permissions.
 
+<img width="555" height="81" alt="image" src="https://github.com/user-attachments/assets/73e5cd56-8e13-42fe-8591-dad0b64ed9eb" />
+
+
 ### Step 6: Configure Expiration Date and Time
 
 Set the expiration date and time for the Pre-Authenticated Request.
@@ -280,6 +295,8 @@ Set the expiration date and time for the Pre-Authenticated Request.
 
 The PAR remains valid until its configured expiration, unless revoked earlier.
 
+<img width="584" height="87" alt="image" src="https://github.com/user-attachments/assets/1c47eca2-a632-4192-9196-a304627a596e" />
+
 ### Step 7: Create Pre-Authenticated Request
 
 1. Review the configured details.
@@ -289,7 +306,11 @@ The PAR remains valid until its configured expiration, unless revoked earlier.
 5. Verify the expiration date and time.
 6. Click **Create pre-authenticated request**.
 
+<img width="602" height="102" alt="image" src="https://github.com/user-attachments/assets/fd102790-6b0c-49cf-99f1-9046158c2b3a" />
+
 ### Retrieve the Pre-Authenticated Request URL
 
 After successful creation, OCI displays the Pre-Authenticated Request Details page.
+
+<img width="610" height="683" alt="22" src="https://github.com/user-attachments/assets/c6c269ee-eda9-4e97-9b64-b5ee71a0203a" />
 
