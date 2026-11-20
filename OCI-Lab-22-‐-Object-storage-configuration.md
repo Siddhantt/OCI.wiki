@@ -204,3 +204,92 @@ The file `final.png` has been successfully uploaded to the Object Storage bucket
 4. Verify its name, size, and storage tier.
 
 The uploaded object should now be available inside the bucket.
+
+##Pre-Authenticated-Request
+### Step 1: Navigate to Pre-Authenticated Requests
+
+1. Log in to the OCI Console.
+2. Navigate to **Storage → Buckets**.
+3. Open the previously created bucket:
+
+   `bucket-20261119-1944`
+
+4. Select the **Management** tab.
+5. Locate the **Pre-Authenticated Requests** section.
+6. Click **Create pre-authenticated request**.
+
+### Step 2: Enter Request Name
+
+Enter the name of the Pre-Authenticated Request:
+
+`par-sample-bucket`
+
+The name helps identify and manage the created request.
+
+### Step 3: Select Pre-Authenticated Request Target
+
+OCI provides three target options:
+
+**1. Bucket**
+- Creates a PAR that applies to all objects in the bucket.
+- Provides access to objects within the selected bucket.
+
+**2. Object**
+- Creates a PAR that applies to a specific object.
+- Provides access to an individual object.
+
+**3. Objects with Prefix**
+- Creates a PAR that applies to all objects with a specific prefix.
+- Useful for sharing a group of related objects.
+
+**Selection:** Object
+
+### Step 4: Configure Object Name
+
+Since the selected target is Object, enter the object name:
+
+`example_compute_storage`
+
+This specifies the individual object for which the PAR will be generated.
+
+### Step 5: Configure Access Type
+
+OCI provides three access types:
+
+**1. Permit object reads**
+- Allows users to read or download the specified object.
+- Does not allow users to modify the object.
+
+**2. Permit object writes**
+- Allows users to upload or modify objects, subject to the selected target and operation.
+
+**3. Permit object reads and writes**
+- Allows both reading and writing operations.
+
+**Selection:** Permit object reads
+
+This allows users to access the specified object without providing write permissions.
+
+### Step 6: Configure Expiration Date and Time
+
+Set the expiration date and time for the Pre-Authenticated Request.
+
+**Expiration Date:** 11/26/2026
+
+**Expiration Time:** 15:00 UTC
+
+The PAR remains valid until its configured expiration, unless revoked earlier.
+
+### Step 7: Create Pre-Authenticated Request
+
+1. Review the configured details.
+2. Verify the request name.
+3. Verify the selected object.
+4. Verify the access type.
+5. Verify the expiration date and time.
+6. Click **Create pre-authenticated request**.
+
+### Retrieve the Pre-Authenticated Request URL
+
+After successful creation, OCI displays the Pre-Authenticated Request Details page.
+
