@@ -314,3 +314,158 @@ After successful creation, OCI displays the Pre-Authenticated Request Details pa
 
 <img width="610" height="683" alt="22" src="https://github.com/user-attachments/assets/c6c269ee-eda9-4e97-9b64-b5ee71a0203a" />
 
+## Create Lifecycle Policy Rules
+
+### Step 1: Navigate to Lifecycle Policy Rules
+
+1. Log in to the OCI Console.
+2. Navigate to **Storage → Buckets**.
+3. Open the bucket:
+
+   `bucket-20261119-1944`
+
+4. Select the **Policies** tab.
+5. Locate the **Lifecycle policy rules** section.
+6. Click **Create rule**.
+
+<img width="757" height="584" alt="23" src="https://github.com/user-attachments/assets/d8cfde19-5a16-4251-8447-d5d508505a74" />
+
+### Step 2: Configure Rule Name
+
+Enter the lifecycle rule name:
+
+`lifecycle-rule-sample-bucket`
+
+The rule name helps identify and manage the lifecycle policy within the bucket.
+
+<img width="605" height="148" alt="image" src="https://github.com/user-attachments/assets/dbe2a531-c757-413f-9f2a-f3879e5968fa" />
+
+
+### Step 3: Select the Target
+
+**Selection:** Latest Version of Objects
+
+<img width="598" height="168" alt="image" src="https://github.com/user-attachments/assets/e32dd020-d6fd-413b-970c-f1f82a1e5af7" />
+
+### Step 4: Configure Lifecycle Action
+
+Select the lifecycle action:
+
+`Move to archive`
+
+This action automatically moves eligible objects to the Archive storage tier based on the configured rule.
+
+<img width="591" height="52" alt="image" src="https://github.com/user-attachments/assets/113b26ef-ec21-4178-941a-88be7a0e9bb3" />
+
+
+### Step 5: Configure Number of Days
+
+Enter the number of days:
+
+`30`
+
+This specifies the number of days after which the lifecycle action becomes applicable to eligible objects.
+
+**Configuration:** 30 Days
+
+<img width="582" height="37" alt="image" src="https://github.com/user-attachments/assets/a557618c-d1f7-4e8d-949f-1531d3fabce3" />
+
+
+### Step 6: Create Lifecycle Rule
+
+1. Review the configured rule name.
+2. Verify the selected target.
+3. Verify the lifecycle action.
+4. Verify the number of days.
+5. Click **Create rule**.
+
+After successful creation, the lifecycle rule should appear in the Lifecycle Policy Rules list.
+
+<img width="602" height="98" alt="image" src="https://github.com/user-attachments/assets/2f21a26e-956a-482b-8f39-5313707b887f" />
+
+## Create Retention Rules
+
+### Step 1: Important: Suspend Object Versioning
+
+Before creating a retention rule, check whether Object Versioning is enabled.
+
+**Note:** If a bucket has Object Versioning enabled (`BucketVersioningEnabled`), you cannot create a retention rule.
+
+To suspend Object Versioning:
+
+1. Navigate to **Storage → Buckets**.
+2. Open the bucket:
+
+   `bucket-20261119-1944`
+
+3. Navigate to the **Details** tab.
+4. Scroll down to the **Features** section.
+5. Locate **Object Versioning**.
+6. Click **Suspend**.
+
+After suspending Object Versioning, you can proceed with creating the retention rule.
+
+**Note:** If required, Object Versioning can be re-enabled from the same location.
+
+<img width="751" height="691" alt="27" src="https://github.com/user-attachments/assets/4add3046-82de-4d9a-97e5-76c7ad1f12ce" />
+
+
+### Step 2: Navigate to Retention Rules
+
+1. Log in to the OCI Console.
+2. Navigate to **Storage → Buckets**.
+3. Open the bucket:
+
+   `bucket-20261119-1944`
+
+4. Navigate to the **Retention Rules** section.
+5. Click **Create rule**.
+
+<img width="741" height="329" alt="25" src="https://github.com/user-attachments/assets/1d56f169-4411-478a-951c-b5fc6ecbc6d2" />
+
+### Step 3: Configure Rule Name
+
+Enter the retention rule name:
+
+`retention-rule-sample`
+
+The rule name helps identify and manage the retention rule within the bucket.
+
+<img width="582" height="53" alt="image" src="https://github.com/user-attachments/assets/d45a262b-886e-4049-9068-b14cc7fbba37" />
+
+
+### Step 4: Select Retention Rule Type
+
+**Selection:** Time-bound
+
+<img width="597" height="116" alt="image" src="https://github.com/user-attachments/assets/8f3c93e5-9327-4f7b-8fb4-58d1bfcba138" />
+
+
+### Step 5: Configure Retention Duration
+
+Configure the retention duration by specifying the time amount and time unit.
+
+**Retention Time Amount:**
+
+`1`
+
+**Retention Time Unit:**
+
+`Days`
+
+**Configured Retention Duration:** 1 Day
+
+<img width="581" height="97" alt="image" src="https://github.com/user-attachments/assets/c24c95e3-cfc7-4684-9bbf-03e2c9eecfee" />
+
+
+### Step 6: Create Retention Rule
+
+1. Review the retention rule name.
+2. Verify the retention rule type.
+3. Verify the retention duration.
+4. Review the Retention Rule Lock setting.
+5. Click **Create rule**.
+
+After successful creation, the retention rule should appear in the Retention Rules section.
+
+<img width="605" height="81" alt="image" src="https://github.com/user-attachments/assets/7512d1bc-7735-4547-bfe6-c5071f610ef3" />
