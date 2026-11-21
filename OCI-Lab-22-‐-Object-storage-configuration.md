@@ -140,7 +140,6 @@ For this lab, the prefix is:
 The selected file will appear under the File Upload section.
 
 
-
 ### Step 4: Configure Storage Tier
 
 Select the storage tier for the uploaded object.
@@ -168,18 +167,8 @@ OCI provides the following storage tiers:
 
 1. Click **Next**.
 2. Review the selected file and upload configuration.
-3. Verify the following details:
-
-| Configuration | Value |
-|---|---|
-| File Name | final.png |
-| File Size | 164.46 KiB |
-| Storage Tier | Standard |
-| Additional Checksum | None |
-| Object Name Prefix | backup_images |
-
-4. Verify that the selected file is correct.
-5. Click **Upload objects**.
+3. Verify that the selected file is correct.
+4. Click **Upload objects**.
 
 <img width="761" height="704" alt="18" src="https://github.com/user-attachments/assets/dabf1ef7-6540-495c-8610-9318c4a0db24" />
 
