@@ -212,20 +212,29 @@ Identity & Security → Identity → Domains → Default
 ### Step 2: Open the user account
 
 Under User management, select your OCI user.
+<img width="1530" height="726" alt="11" src="https://github.com/user-attachments/assets/3fbbdfaf-1528-4fba-82dc-b48a8102fbf6" />
 
 ### Step 3: Navigate to API Keys
 
 Click the API Keys tab.
 
+<img width="1045" height="123" alt="image" src="https://github.com/user-attachments/assets/fd53f57a-d8b8-49f5-97d0-e072a2ca0975" />
+
 ### Step 4: Add API Key
 
 Click Add API Key.
+
+<img width="1042" height="242" alt="image" src="https://github.com/user-attachments/assets/40b07e58-592f-48ff-ab06-5926c079de2f" />
+
 
 ### Step 5: Select public key option
 
 Choose:
 
 Paste a public key
+
+<img width="468" height="161" alt="image" src="https://github.com/user-attachments/assets/92853c3e-5759-47c3-9071-5c8c510fc53d" />
+
 
 ### Step 6: Copy the public key
 
@@ -251,11 +260,17 @@ Paste the key into the OCI Console.
 
 Click Add.
 
+<img width="618" height="596" alt="14" src="https://github.com/user-attachments/assets/03686be0-ab24-403a-9d52-7e943057e882" />
+
+
 ### Step 7: Verify registration
 
 OCI displays the configuration file preview containing the API key fingerprint.
 
 A success notification confirms that the API key has been registered.
+
+<img width="606" height="600" alt="15" src="https://github.com/user-attachments/assets/9cac63d2-8828-4d35-b1e7-d1502bda4f1b" />
+
 
 ## 8. Update OCI CLI Configuration
 
@@ -281,6 +296,7 @@ tenancy=<TENANCY_OCID>
 region=ap-mumbai-1
 key_file=/home/opc/.oci/oci_api_key.pem
 ```
+<img width="1345" height="162" alt="16" src="https://github.com/user-attachments/assets/12d4a178-9c04-4cf4-85c4-aead43b56ab0" />
 
 
 ## 9. Upload TAR Archive to Object Storage
@@ -292,15 +308,7 @@ Once OCI CLI authentication is configured, upload the archive to the Object Stor
 ```bash
 oci os object put -bn bucket-20261119-1944 --file scripts24112026.tar
 ```
-
-### Step 2: Verify upload response
-
-After successful execution, OCI CLI displays:
-
-- Upload progress.
-- ETag.
-- Last modified timestamp.
-- Content MD5.
+<img width="839" height="235" alt="17" src="https://github.com/user-attachments/assets/3ac264ea-13ee-4aee-86c7-a2fe8e7a7dd3" />
 
 The upload operation completes successfully.
 
@@ -333,6 +341,7 @@ Locate:
 ```text
 scripts24112026.tar
 ```
+<img width="758" height="643" alt="18" src="https://github.com/user-attachments/assets/9993092a-64b3-441f-8208-d42d78c3ce95" />
 
 The object should appear in the bucket listing.
 
