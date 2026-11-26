@@ -188,6 +188,8 @@ config
 ```bash
 cat config
 ```
+<img width="705" height="227" alt="010" src="https://github.com/user-attachments/assets/d5e02684-bf4e-40ce-a092-01fc3674cfa6" />
+
 
 The configuration file contains:
 
