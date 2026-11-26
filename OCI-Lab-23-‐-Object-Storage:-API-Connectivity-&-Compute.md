@@ -317,7 +317,7 @@ oci os object put -bn bucket-20261119-1944 --file scripts24112026.tar
 
 The upload operation completes successfully.
 
-## 9. Verify Object in OCI Console
+## 10. Verify Object in OCI Console
 
 ### Step 1: Navigate to Object Storage
 
