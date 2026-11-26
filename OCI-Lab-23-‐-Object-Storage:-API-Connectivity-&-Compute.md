@@ -211,9 +211,13 @@ Navigate to:
 
 Identity & Security → Identity → Domains → Default
 
+<img width="1530" height="419" alt="image" src="https://github.com/user-attachments/assets/6e975130-51c4-4dd7-bb30-01fe254049aa" />
+
+
 ### Step 2: Open the user account
 
 Under User management, select your OCI user.
+
 <img width="1530" height="726" alt="11" src="https://github.com/user-attachments/assets/3fbbdfaf-1528-4fba-82dc-b48a8102fbf6" />
 
 ### Step 3: Navigate to API Keys
