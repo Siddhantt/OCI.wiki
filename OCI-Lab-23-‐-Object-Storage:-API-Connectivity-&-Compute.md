@@ -141,9 +141,10 @@ Enter:
 y
 ```
 
-If browser-based configuration is unavailable, continue with browserless configuration.
-
 ### Step 2: Enter configuration details
+
+<img width="816" height="273" alt="image" src="https://github.com/user-attachments/assets/cad98966-ca1e-4e1a-a10a-6d830c2801da" />
+
 
 ### Step 3: Generate API signing key pair
 
@@ -158,6 +159,8 @@ Enter:
 ```text
 Y
 ```
+<img width="955" height="295" alt="image" src="https://github.com/user-attachments/assets/4ddd9b3e-0ee0-4a0d-9a33-08845b7a64fa" />
+
 
 The configuration wizard generates:
 
