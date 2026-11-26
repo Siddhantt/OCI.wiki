@@ -131,11 +131,9 @@ oci --version
 
 ### Step 1: Start configuration
 
-```bash
-oci setup config
-```
-
 Since the configuration file does not exist, the CLI prompts to create a new configuration file.
+
+<img width="934" height="395" alt="8" src="https://github.com/user-attachments/assets/c93d9358-7be7-49fe-ac8a-2cb3f65ce49b" />
 
 Enter:
 
@@ -174,6 +172,8 @@ The configuration file is also created.
 cd /home/opc/.oci
 ls -lrth
 ```
+<img width="550" height="73" alt="image" src="https://github.com/user-attachments/assets/361eaec7-a118-4320-983d-c96185843795" />
+
 
 Expected files:
 
@@ -188,7 +188,8 @@ config
 ```bash
 cat config
 ```
-<img width="705" height="227" alt="010" src="https://github.com/user-attachments/assets/d5e02684-bf4e-40ce-a092-01fc3674cfa6" />
+<img width="566" height="90" alt="image" src="https://github.com/user-attachments/assets/ebddeee1-b082-402a-abce-2398993cf476" />
+
 
 
 The configuration file contains:
