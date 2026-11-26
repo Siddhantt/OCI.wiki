@@ -246,6 +246,9 @@ On the Compute instance, execute:
 cat oci_api_key_public.pem
 ```
 
+<img width="919" height="182" alt="10" src="https://github.com/user-attachments/assets/3c68f8a1-c047-4682-8267-79cbe502afb2" />
+
+
 Copy the entire public key, including:
 
 ```text
@@ -314,7 +317,7 @@ oci os object put -bn bucket-20261119-1944 --file scripts24112026.tar
 
 The upload operation completes successfully.
 
-## 12. Verify Object in OCI Console
+## 9. Verify Object in OCI Console
 
 ### Step 1: Navigate to Object Storage
 
