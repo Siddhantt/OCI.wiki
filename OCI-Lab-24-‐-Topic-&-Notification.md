@@ -43,9 +43,8 @@ published to a topic are delivered to each of its subscriptions.
 
 ### Create a subscription
 
-1.  On the **Notifications** page, go to the **Subscriptions** section
-    and select **Create subscription**.
-   
+1.  On the **Notifications** page, go to the **Subscriptions** section and select **Create subscription**.
+    
 <img width="1530" height="730" alt="4" src="https://github.com/user-attachments/assets/1111e5f2-f848-48ab-8615-146331770c12" />
 
     
@@ -61,14 +60,13 @@ published to a topic are delivered to each of its subscriptions.
 
 <img width="1526" height="733" alt="6" src="https://github.com/user-attachments/assets/c8120def-fb4c-4240-9298-cd99cb53df4e" />
 
-
-    Check the email address associated with the subscription and confirm
+4.  Check the email address associated with the subscription and confirm
     the subscription using the confirmation email sent by Oracle.
 
 <img width="1224" height="666" alt="7" src="https://github.com/user-attachments/assets/75862b9e-bcf4-46f0-b049-f479e6099fde" />
 
 <img width="638" height="670" alt="8" src="https://github.com/user-attachments/assets/a3174ba2-b96e-4cbf-a9cc-42a8d43ad3ea" />
 
-    After confirmation, the subscription state changes to **Active**.
+5.  After confirmation, the subscription state changes to **Active**.
 
 <img width="1529" height="727" alt="9" src="https://github.com/user-attachments/assets/19556798-6ffc-451c-9342-c07fa0f2d1cf" />
