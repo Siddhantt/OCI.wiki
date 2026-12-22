@@ -91,33 +91,17 @@ Compartments
 <img width="1534" height="642" alt="Comp1" src="https://github.com/user-attachments/assets/32525fa3-ac83-4318-ad90-b3191fe25dea" />
 
 
-### Step 4: Select the Parent Compartment
+### Step 4: Click on Create Compartment
 
-Select the compartment under which you want to create the new compartment.
+<img width="1652" height="247" alt="image" src="https://github.com/user-attachments/assets/85fbcb7a-4a96-495e-8d80-9d686693252d" />
 
-### Step 5: Click Create Compartment
 
-Click:
+### Step 5: Enter the Compartment Name, the Description and select the Parent Compartment
 
-```text
-Create Compartment
-```
+<img width="1913" height="913" alt="1" src="https://github.com/user-attachments/assets/274c9b87-2559-46cc-937d-be23aa7acaaa" />
 
-### Step 6: Enter the Compartment Name
 
-Enter the required name in the **Name** field.
-
-### Step 7: Enter the Description
-
-Enter a description explaining the purpose of the compartment.
-
-### Step 8: Select the Parent Compartment
-
-Select the appropriate parent compartment.
-
-For the main application compartment, the parent can be the **Root Compartment (St_practice9 is used)**.
-
-### Step 9: Create the Compartment
+### Step 6: Create the Compartment
 
 Review the details and click:
 
