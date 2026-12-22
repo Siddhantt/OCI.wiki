@@ -103,89 +103,50 @@ Compartments
 
 ### Step 6: Create the Compartment
 
-Review the details and click:
 
-```text
-Create Compartment
-```
+<img width="406" height="103" alt="image" src="https://github.com/user-attachments/assets/200b5f5b-33d1-402f-86fb-64a50c5bd424" />
 
 The compartment will be created under the selected parent compartment.
 
 # Creating Child Compartments
 
-After creating the `parent Compartment` compartment, two child compartments were created under it.
+After creating the `parent Compartment` compartment, will create two Child Compartments under it.
 
 ## 1. Compute and Storage Compartment
 
-### Name
-
-```text
-flipkart-Compute&Storage-comp
-```
-
-### Parent Compartment
-
-```text
-flipkart-comp
-```
-
-### Description
-
-```text
-Compartment for managing flipkart compute and storage resources
-```
-
 ### Purpose
 
-This compartment is used to organize **Compute and Storage resources** related to the Flipkart application.
+This compartment is used to organize **Compute and Storage resources** related to the hub application.
 
-<img width="761" height="703" alt="COMP Flip 2" src="https://github.com/user-attachments/assets/87f5776a-abdf-4371-8e5e-d686e2a811b5" />
+### Step 1: Select the Parent Compartment
 
----
+<img width="1642" height="106" alt="1" src="https://github.com/user-attachments/assets/515c8f0f-ff1a-484d-947f-ddd54416df40" />
+
+### Step 2: Click Create Compartment
+
+<img width="1646" height="834" alt="2" src="https://github.com/user-attachments/assets/390fc9e1-0db8-42d4-9c8b-5a41bbcf33de" />
+
+### Step 3: Enter Name and Description and Select Create 
+
+<img width="1911" height="879" alt="3" src="https://github.com/user-attachments/assets/337d3bfa-c79e-4415-9fee-a128249141de" />
+
 
 ## 2. Network Compartment
-
-### Name
-
-```text
-flipkart-network-comp
-```
-
-### Parent Compartment
-
-```text
-flipkart-comp
-```
-
-### Description
-
-```text
-Compartment for managing flipkart network
-```
 
 ### Purpose
 
 This compartment is used to organize **Network resources** related to the Flipkart application.
 
-<img width="758" height="705" alt="Screenshot 2026-09-23 215539COMP Flip 3" src="https://github.com/user-attachments/assets/c305f9c8-3dcb-4748-b3ae-383729c44f91" />
+### Step 1: Select the Parent Compartment
 
----
+<img width="1642" height="106" alt="1" src="https://github.com/user-attachments/assets/515c8f0f-ff1a-484d-947f-ddd54416df40" />
 
-# Final Compartment Structure
+### Step 2: Click Create Compartment
 
-```text
-OCI Tenancy
-    |
-    +-- flipkart-comp
-          |
-          +-- flipkart-Compute&Storage-comp
-          |       
-          |       
-          |       
-          |
-          +-- flipkart-network-comp
-                  |
-                  +-- Network Resources
-```
+<img width="1646" height="834" alt="2" src="https://github.com/user-attachments/assets/390fc9e1-0db8-42d4-9c8b-5a41bbcf33de" />
+
+### Step 3: Enter Name and Description and Select Create 
+
+<img width="1914" height="882" alt="4" src="https://github.com/user-attachments/assets/95a057a8-1b02-4716-8e06-2263194e6d97" />
 
 
